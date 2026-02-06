@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web Bluetooth 扫描与连接</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 16px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      background: #22c55e;
+      color: #0b1220;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.2s ease;
+    }
+    button.secondary {
+      background: #38bdf8;
+    }
+    button.danger {
+      background: #f43f5e;
+      color: #fff1f2;
+    }
+    button:disabled {
+      background: #334155;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    input, select {
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    label {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .log {
+      height: 220px;
+      overflow: auto;
+      background: #0b1220;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .status {
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #dbeafe;
+      font-size: 12px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .value {
+      font-weight: 600;
+      color: #a5b4fc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Web Bluetooth 扫描与连接</h1>
+
+    <div class="card">
+      <div class="row">
+        <button id="scanBtn">扫描并选择设备</button>
+        <button id="connectBtn" class="secondary" disabled>连接</button>
+        <button id="disconnectBtn" class="danger" disabled>断开</button>
+        <span class="badge" id="secureBadge">需要 HTTPS 或 localhost</span>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="namePrefix">设备名称前缀 (可选)</label>
+          <input id="namePrefix" type="text" placeholder="如: MyDevice" />
+        </div>
+        <div>
+          <label for="serviceUuid">Service UUID (可选)</label>
+          <input id="serviceUuid" type="text" placeholder="如: 0000180f-0000-1000-8000-00805f9b34fb" />
+        </div>
+        <div>
+          <label for="optionalServices">Optional Services (逗号分隔)</label>
+          <input id="optionalServices" type="text" placeholder="如: battery_service,device_information" />
+        </div>
+        <div>
+          <label for="autoConnect">自动连接</label>
+          <select id="autoConnect">
+            <option value="yes">是</option>
+            <option value="no">否</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>已选设备: <span class="value" id="deviceName">(无)</span></div>
+        <div>设备ID: <span class="value" id="deviceId">(无)</span></div>
+        <div>状态: <span class="status" id="statusText">未连接</span></div>
+      </div>
+      <div class="hint">提示：扫描会弹出设备选择器。Web Bluetooth 目前主要在 Chrome/Edge 桌面版可用。</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="readBatteryBtn" class="secondary" disabled>读取电量</button>
+        <span class="hint">需要设备支持 Battery Service (0x180F)</span>
+      </div>
+      <div>电量: <span class="value" id="batteryValue">(未知)</span></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="startScanBtn" class="secondary">开始扫描 (广告)</button>
+        <button id="stopScanBtn" class="danger" disabled>停止扫描</button>
+        <button id="clearListBtn" class="secondary">清空列表</button>
+        <button id="addToListBtn" class="secondary">添加到列表 (选择设备)</button>
+      </div>
+      <div class="hint">提示：使用广告扫描可在页面内列出多个设备。若浏览器不支持，请使用“扫描并选择设备”。</div>
+      <div id="devicesList" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>日志</div>
+        <button id="clearLogBtn" class="secondary">清空</button>
+      </div>
+      <div id="log" class="log"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      device: null,
+      server: null
+    };
+
+    const scanBtn = document.getElementById("scanBtn");
+    const connectBtn = document.getElementById("connectBtn");
+    const disconnectBtn = document.getElementById("disconnectBtn");
+    const readBatteryBtn = document.getElementById("readBatteryBtn");
+    const clearLogBtn = document.getElementById("clearLogBtn");
+
+    const namePrefixInput = document.getElementById("namePrefix");
+    const serviceUuidInput = document.getElementById("serviceUuid");
+    const optionalServicesInput = document.getElementById("optionalServices");
+    const autoConnectSelect = document.getElementById("autoConnect");
+
+    const deviceNameEl = document.getElementById("deviceName");
+    const deviceIdEl = document.getElementById("deviceId");
+    const statusTextEl = document.getElementById("statusText");
+    const batteryValueEl = document.getElementById("batteryValue");
+    const logEl = document.getElementById("log");
+    const secureBadge = document.getElementById("secureBadge");
+    const startScanBtn = document.getElementById("startScanBtn");
+    const stopScanBtn = document.getElementById("stopScanBtn");
+    const clearListBtn = document.getElementById("clearListBtn");
+    const addToListBtn = document.getElementById("addToListBtn");
+    const devicesListEl = document.getElementById("devicesList");
+
+    // Removed hard-coded target service UUID. Use the Service UUID input or accept all devices/advertisements.
+
+    const isSecureContextOk = window.isSecureContext || location.hostname === "localhost";
+    secureBadge.textContent = isSecureContextOk ? "安全上下文已就绪" : "需要 HTTPS 或 localhost";
+    secureBadge.style.background = isSecureContextOk ? "#16a34a" : "#b91c1c";
+
+    // Disable LE scan button early if not supported
+    if (!navigator.bluetooth || !navigator.bluetooth.requestLEScan) {
+      startScanBtn.disabled = true;
+      startScanBtn.title = '浏览器不支持 requestLEScan。使用 "扫描并选择设备" 或 "添加到列表" 作为回退。';
+      log('当前浏览器不支持 requestLEScan，广告扫描按钮已禁用。');
+    }
+
+    function log(message) {
+      const time = new Date().toLocaleTimeString();
+      logEl.textContent += `[${time}] ${message}\n`;
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function setStatus(text) {
+      statusTextEl.textContent = text;
+    }
+
+    function setConnectedState(connected) {
+      connectBtn.disabled = !state.device || connected;
+      disconnectBtn.disabled = !connected;
+      readBatteryBtn.disabled = !connected;
+    }
+
+    // Map to hold discovered devices to ensure deduplication by id
+    const discovered = new Map();
+
+    function formatDeviceItem(deviceInfo) {
+      const name = deviceInfo.name || '(未命名)';
+      const id = deviceInfo.id || '(无 ID)';
+      const rssiText = deviceInfo.rssi != null ? `RSSI: ${deviceInfo.rssi}` : '';
+      const services = deviceInfo.uuids && deviceInfo.uuids.length ? deviceInfo.uuids.join(', ') : '';
+      return `
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700">${name}</div>
+            <div class="hint" style="font-size:12px">${id} ${rssiText}</div>
+            <div class="hint" style="font-size:12px">${services}</div>
+          </div>
+          <div style="margin-left:12px">
+            <button data-id="${id}" class="connect-device">连接</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDevices() {
+      if (discovered.size === 0) {
+        devicesListEl.innerHTML = '<div class="hint">未找到设备。</div>';
+        return;
+      }
+      let html = '';
+      for (const deviceInfo of discovered.values()) {
+        html += `<div style="border-bottom:1px solid #1f2937;padding:10px 0">${formatDeviceItem(deviceInfo)}</div>`;
+      }
+      devicesListEl.innerHTML = html;
+
+      // attach connect handlers
+      devicesListEl.querySelectorAll('.connect-device').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = btn.getAttribute('data-id');
+          const info = discovered.get(id);
+          if (!info) return;
+          // if we have the actual BluetoothDevice object, set as selected and connect
+          if (info.device) {
+            state.device = info.device;
+            deviceNameEl.textContent = info.device.name || '(未命名设备)';
+            deviceIdEl.textContent = info.device.id || '(无)';
+            await connectToDevice();
+          } else {
+            log('该项没有可直接连接的 device 对象，尝试通过 requestDevice 选择。');
+            await scanAndSelect();
+          }
+        });
+      });
+    }
+
+    async function addOrUpdateDiscovered(deviceInfo) {
+      const key = deviceInfo.id || deviceInfo.device?.id || deviceInfo.address || Math.random().toString(36).slice(2);
+      const existing = discovered.get(key) || {};
+      discovered.set(key, Object.assign({}, existing, deviceInfo));
+      renderDevices();
+    }
+
+    function parseOptionalServices() {
+      const raw = optionalServicesInput.value.trim();
+      if (!raw) return [];
+      return raw.split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function buildRequestOptions() {
+      const namePrefix = namePrefixInput.value.trim();
+      const serviceUuid = serviceUuidInput.value.trim();
+      const filters = [];
+
+      // If user provided a name prefix, include it in filters (optionally with services)
+      if (namePrefix) {
+        if (serviceUuid) {
+          filters.push({ namePrefix, services: [serviceUuid] });
+        } else {
+          filters.push({ namePrefix });
+        }
+      }
+
+      // If user provided a service UUID, add a service-only filter as well
+      if (serviceUuid) {
+        filters.push({ services: [serviceUuid] });
+      }
+
+      const optionalServices = parseOptionalServices();
+
+      // If no filters were created, fall back to accepting all devices
+      if (filters.length === 0) {
+        return { acceptAllDevices: true, optionalServices };
+      }
+
+      return { filters, optionalServices };
+    }
+
+    async function scanAndSelect() {
+      if (!navigator.bluetooth) {
+        log("当前浏览器不支持 Web Bluetooth API。");
+        return;
+      }
+
+      try {
+        const options = buildRequestOptions();
+        log("打开设备选择器...");
+        const device = await navigator.bluetooth.requestDevice(options);
+
+        state.device = device;
+        deviceNameEl.textContent = device.name || "(未命名设备)";
+        deviceIdEl.textContent = device.id || "(无)";
+
+        device.addEventListener("gattserverdisconnected", onDisconnected);
+        log(`已选择设备: ${device.name || device.id}`);
+
+        connectBtn.disabled = false;
+
+        // add to discovered list (dedup)
+        await addOrUpdateDiscovered({ id: device.id, name: device.name, device });
+
+        if (autoConnectSelect.value === "yes") {
+          await connectToDevice();
+        }
+      } catch (error) {
+        log(`扫描/选择设备失败: ${error.message || error}`);
+      }
+    }
+
+    let leScan = null;
+
+    function normalizeUuid(uuid) {
+      return (uuid || "").toLowerCase();
+    }
+
+    async function startLEScan() {
+      if (!navigator.bluetooth || !navigator.bluetooth.requestLEScan) {
+        log('当前浏览器不支持 requestLEScan，无法进行广告扫描。');
+        return;
+      }
+      try {
+        const optionalServices = parseOptionalServices();
+        const serviceUuid = serviceUuidInput.value.trim();
+
+        // If a service UUID is provided, use it as a filter; otherwise accept all advertisements
+        const options = serviceUuid
+          ? { filters: [{ services: [serviceUuid] }], keepRepeatedDevices: false, optionalServices }
+          : { acceptAllAdvertisements: true, keepRepeatedDevices: false, optionalServices };
+
+        leScan = await navigator.bluetooth.requestLEScan(options);
+        log('广告扫描已开始。');
+        startScanBtn.disabled = true;
+        stopScanBtn.disabled = false;
+
+        navigator.bluetooth.addEventListener('advertisementreceived', event => {
+          const uuids = event.uuids || [];
+
+          // If a service UUID was specified, only accept advertisements that include it
+          if (serviceUuid) {
+            const hasService = uuids.some(uuid => normalizeUuid(uuid) === serviceUuid.toLowerCase());
+            if (!hasService) return;
+          }
+
+          const info = {
+            id: event.device?.id || event.device?.name || event.device?.uuids?.join(',') || `adv-${event.timestamp}`,
+            name: event.device?.name || event.name || '(未命名)',
+            rssi: event.rssi,
+            uuids,
+            device: event.device || null
+          };
+          addOrUpdateDiscovered(info);
+        });
+      } catch (error) {
+        log(`启动广告扫描失败: ${error.message || error}`);
+      }
+    }
+
+    function stopLEScan() {
+      if (leScan && leScan.active) {
+        leScan.stop();
+        leScan = null;
+        log('广告扫描已停止。');
+      }
+      startScanBtn.disabled = false;
+      stopScanBtn.disabled = true;
+    }
+
+    startScanBtn.addEventListener('click', startLEScan);
+    stopScanBtn.addEventListener('click', stopLEScan);
+    clearListBtn.addEventListener('click', () => { discovered.clear(); renderDevices(); });
+    addToListBtn.addEventListener('click', async () => {
+      // fallback: open device chooser and add selection to list without connecting
+      if (!navigator.bluetooth) {
+        log('当前浏览器不支持 Web Bluetooth API。');
+        return;
+      }
+      try {
+        const options = buildRequestOptions();
+        log('打开设备选择器（添加到列表）...');
+        const device = await navigator.bluetooth.requestDevice(options);
+        await addOrUpdateDiscovered({ id: device.id, name: device.name, device });
+        log(`已将设备添加到列表: ${device.name || device.id}`);
+      } catch (err) {
+        log(`添加到列表失败: ${err.message || err}`);
+      }
+    });
+
+    async function connectToDevice() {
+      if (!state.device) {
+        log("未选择设备。");
+        return;
+      }
+
+      try {
+        setStatus("连接中...");
+        const server = await state.device.gatt.connect();
+        state.server = server;
+        setStatus("已连接");
+        log("GATT 连接成功。");
+        setConnectedState(true);
+      } catch (error) {
+        setStatus("连接失败");
+        log(`连接失败: ${error.message || error}`);
+      }
+    }
+
+    async function disconnectFromDevice() {
+      if (state.device?.gatt?.connected) {
+        state.device.gatt.disconnect();
+        log("已主动断开。");
+      }
+    }
+
+    function onDisconnected() {
+      setStatus("未连接");
+      setConnectedState(false);
+      log("设备已断开连接。");
+    }
+
+    async function readBattery() {
+      if (!state.server) {
+        log("未建立连接。");
+        return;
+      }
+
+      try {
+        const service = await state.server.getPrimaryService("battery_service");
+        const characteristic = await service.getCharacteristic("battery_level");
+        const value = await characteristic.readValue();
+        const battery = value.getUint8(0);
+        batteryValueEl.textContent = `${battery}%`;
+        log(`读取电量: ${battery}%`);
+      } catch (error) {
+        log(`读取电量失败: ${error.message || error}`);
+      }
+    }
+
+    scanBtn.addEventListener("click", scanAndSelect);
+    connectBtn.addEventListener("click", connectToDevice);
+    disconnectBtn.addEventListener("click", disconnectFromDevice);
+    readBatteryBtn.addEventListener("click", readBattery);
+    clearLogBtn.addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+
+    setConnectedState(false);
+  </script>
+</body>
+</html>
