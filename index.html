@@ -110,17 +110,161 @@
       font-weight: 600;
       color: #a5b4fc;
     }
+
+    /* Details Page Styles */
+    #details-page {
+      display: none;
+      background-color: #ffffff;
+      color: #333;
+      padding: 24px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      max-width: 480px; /* Mobile width simulation */
+      margin: 0 auto;
+      border-radius: 0;
+      position: relative;
+    }
+    
+    @media (min-width: 500px) {
+        body.details-view {
+            background: #eef2f6; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+        }
+        #details-page {
+            min-height: 90vh;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+    }
+
+    /* Reset helpers for details page */
+    #details-page * { box-sizing: border-box; }
+    #details-page h2, #details-page h3, #details-page p { margin: 0; color: #1e293b; }
+    
+    .dt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-top: 10px; }
+    .dt-title { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .dt-btn { cursor: pointer; background: none; border: none; padding: 4px; }
+    
+    .dt-hero { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .dt-hero-text h2 { font-size: 26px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    .dt-hero-text span { color: #4f46e5; }
+    .dt-hero-text p { font-size: 14px; color: #64748b; }
+    
+    .dt-device-wrapper {
+        width: 100px; height: 120px;
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .dt-device-mock {
+        width: 90px; height: 110px; background: #f1f5f9; border-radius: 16px;
+        box-shadow: -5px 5px 15px rgba(0,0,0,0.05);
+        display: flex; align-items: center; justify-content: center;
+    }
+    .app-icon-mock { width: 40px; height: 40px; background: #3b82f6; border-radius: 50%; opacity: 0.2; }
+
+    .dt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 30px; }
+    .dt-stat-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .dt-stat-icon {
+        width: 48px; height: 48px; border-radius: 16px;
+        background: #eff6ff; color: #2563eb;
+        display: flex; align-items: center; justify-content: center;
+        margin-bottom: 8px; font-size: 20px;
+    }
+    .dt-stat-icon.orange { background: #fff7ed; color: #f97316; }
+    .dt-stat-name { font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 2px; }
+    .dt-stat-val { font-size: 10px; color: #94a3b8; }
+    .dt-stat-val.highlight { color: #f59e0b; }
+
+    .dt-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .dt-section-title { font-weight: 600; font-size: 16px; color: #1e293b; }
+    .dt-more { font-size: 12px; color: #94a3b8; cursor: pointer; }
+
+    .dt-cards { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    .dt-card {
+        min-width: 80px; padding: 12px; border-radius: 12px;
+        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        border: 1px solid #f1f5f9;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .dt-card-icon {
+        width: 32px; height: 32px; background: #3b82f6; border-radius: 8px;
+        color: white; display: flex; align-items: center; justify-content: center;
+    }
+    .dt-card-name { font-size: 11px; font-weight: 500; color: #334155; }
+
+    .dt-expand-wrap { text-align: center; margin-bottom: 30px; cursor: pointer; color: #94a3b8; font-size: 12px; }
+
+    .dt-action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .dt-action-btn {
+        background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        color: #334155; font-size: 12px; font-weight: 500;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    
+    .dt-talk-btn {
+        width: 100%; border: none; background: white; padding: 18px; border-radius: 24px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        font-size: 16px; font-weight: 700; color: #0f172a;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        margin-bottom: 24px; cursor: pointer;
+    }
+
+    .dt-footer { text-align: center; color: #cbd5e1; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; padding-bottom: 10px; }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #1f2937;
+      font-size: 13px;
+    }
+    .status-item:last-child { border-bottom: none; }
+    .state-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #334155;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .state-pill.ok { background: #166534; color: #dcfce7; }
+    .state-pill.warn { background: #92400e; color: #ffedd5; }
+    .state-pill.err { background: #991b1b; color: #fee2e2; }
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .cmd-table-wrap {
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .cmd-table th, .cmd-table td {
+      text-align: left;
+      border-bottom: 1px solid #1f2937;
+      padding: 6px 4px;
+      vertical-align: top;
+    }
+    .cmd-table th { color: #94a3b8; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div id="scanner-page" class="container">
     <h1>Web Bluetooth 扫描与连接</h1>
 
     <div class="card">
       <div class="row">
-        <button id="scanBtn">扫描并选择设备</button>
-        <button id="connectBtn" class="secondary" disabled>连接</button>
-        <button id="disconnectBtn" class="danger" disabled>断开</button>
+        <button id="scanBtn">扫描设备</button>
         <span class="badge" id="secureBadge">需要 HTTPS 或 localhost</span>
       </div>
 
@@ -131,7 +275,7 @@
         </div>
         <div>
           <label for="serviceUuid">Service UUID (可选)</label>
-          <input id="serviceUuid" type="text" placeholder="如: 0000180f-0000-1000-8000-00805f9b34fb" />
+          <input id="serviceUuid" type="text"/>
         </div>
         <div>
           <label for="optionalServices">Optional Services (逗号分隔)</label>
@@ -156,21 +300,52 @@
 
     <div class="card">
       <div class="row">
-        <button id="readBatteryBtn" class="secondary" disabled>读取电量</button>
-        <span class="hint">需要设备支持 Battery Service (0x180F)</span>
-      </div>
-      <div>电量: <span class="value" id="batteryValue">(未知)</span></div>
-    </div>
-
-    <div class="card">
-      <div class="row">
         <button id="startScanBtn" class="secondary">开始扫描 (广告)</button>
         <button id="stopScanBtn" class="danger" disabled>停止扫描</button>
         <button id="clearListBtn" class="secondary">清空列表</button>
         <button id="addToListBtn" class="secondary">添加到列表 (选择设备)</button>
       </div>
-      <div class="hint">提示：使用广告扫描可在页面内列出多个设备。若浏览器不支持，请使用“扫描并选择设备”。</div>
+      <div class="hint">发现设备列表：先扫描 -> 在列表中点连接。</div>
       <div id="devicesList" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="row"><div>链路状态监控</div></div>
+      <div class="status-item">
+        <span>btsite ↔ btserver</span>
+        <span id="siteServerState" class="state-pill">未连接</span>
+      </div>
+      <div class="status-item">
+        <span>btserver ↔ btandroid</span>
+        <span id="serverAndroidState" class="state-pill">未知</span>
+      </div>
+      <div class="hint" id="topologyHint">等待服务端状态...</div>
+    </div>
+
+    <div class="card">
+      <div class="row"><div>消息状态</div></div>
+      <div class="cmd-table-wrap">
+        <table class="cmd-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>命令</th>
+              <th>requestId</th>
+              <th>状态</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody id="commandStatusBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="readBatteryBtn" class="secondary" disabled>读取电量</button>
+        <span class="hint">需要设备支持 Battery Service (0x180F)</span>
+      </div>
+      <div>电量: <span class="value" id="batteryValue">(未知)</span></div>
     </div>
 
     <div class="card">
@@ -182,15 +357,145 @@
     </div>
   </div>
 
+  <div id="details-page">
+    <div class="dt-header">
+      <div class="dt-title">
+        <button id="backBtn" class="dt-btn" title="Back">
+           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        DingTalk A1
+      </div>
+      <button class="dt-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </div>
+
+    <div class="dt-hero">
+      <div class="dt-hero-text">
+        <h2>你的<span>私人智能助理</span><br>沟通细节随时问</h2>
+        <p>15%电量 | 蓝牙已连接</p>
+      </div>
+      <div class="dt-device-wrapper">
+         <div class="dt-device-mock">
+            <div class="app-icon-mock"></div>
+         </div>
+      </div>
+    </div>
+
+    <div class="dt-stats">
+      <div class="dt-stat-item">
+        <div class="dt-stat-icon">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+        <div class="dt-stat-name">开始听记</div>
+        <div class="dt-stat-val highlight">15%</div>
+      </div>
+      <div class="dt-stat-item">
+        <div class="dt-stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        </div>
+        <div class="dt-stat-name">我的文件</div>
+        <div class="dt-stat-val">4个</div>
+      </div>
+      <div class="dt-stat-item">
+        <div class="dt-stat-icon">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <div class="dt-stat-name">我的权益</div>
+        <div class="dt-stat-val">高级会员</div>
+      </div>
+      <div class="dt-stat-item">
+        <div class="dt-stat-icon orange">
+             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+        </div>
+        <div class="dt-stat-name">设备设置</div>
+        <div class="dt-stat-val highlight">发现新版本</div>
+      </div>
+    </div>
+
+    <div class="dt-section">
+      <div class="dt-section-head">
+        <div class="dt-section-title">智能场景</div>
+        <div class="dt-more">更多场景 ></div>
+      </div>
+      <div class="dt-cards">
+        <div class="dt-card">
+          <div class="dt-card-icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div class="dt-card-name">AI会议</div>
+        </div>
+        <div class="dt-card">
+          <div class="dt-card-icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l8-4 8 4v14"></path><path d="M8 21V12a4 4 0 0 1 4-4 4 4 0 0 1 4 4v9"></path></svg>
+          </div>
+          <div class="dt-card-name">AI法务</div>
+        </div>
+        <div class="dt-card">
+          <div class="dt-card-icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <div class="dt-card-name">AI销售</div>
+        </div>
+        <div class="dt-card">
+          <div class="dt-card-icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div class="dt-card-name">AI招聘</div>
+        </div>
+        <div class="dt-card">
+          <div class="dt-card-icon">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div class="dt-card-name">AI项目</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="dt-expand-wrap">
+      展开对话 ⌃
+    </div>
+
+    <div class="dt-action-row">
+       <button class="dt-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3" fill="#f43f5e"></circle></svg>
+          开始录音
+       </button>
+       <button class="dt-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M5 8l6 6"></path><path d="M4 14h6"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>
+          实时翻译
+       </button>
+       <button class="dt-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          录音文件
+       </button>
+    </div>
+
+    <button class="dt-talk-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
+      按住 说话
+    </button>
+    
+    <div class="dt-footer">
+       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5 9.5 9.75 12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"></path></svg>
+       Powered by 通义·钉钉企业专属大模型 | 隐私保护
+    </div>
+  </div> 
+
   <script>
+    const wsUrl = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`;
     const state = {
-      device: null,
-      server: null
+      ws: null,
+      connected: false,
+      connectedDeviceId: "",
+      scanRunning: false,
+      selectedDevice: null,
+      discovered: new Map(),
+      pending: new Map(),
+      completedRequests: new Set()
     };
 
     const scanBtn = document.getElementById("scanBtn");
-    const connectBtn = document.getElementById("connectBtn");
-    const disconnectBtn = document.getElementById("disconnectBtn");
     const readBatteryBtn = document.getElementById("readBatteryBtn");
     const clearLogBtn = document.getElementById("clearLogBtn");
 
@@ -210,18 +515,20 @@
     const clearListBtn = document.getElementById("clearListBtn");
     const addToListBtn = document.getElementById("addToListBtn");
     const devicesListEl = document.getElementById("devicesList");
+    const scannerPage = document.getElementById("scanner-page");
+    const detailsPage = document.getElementById("details-page");
+    const backBtn = document.getElementById("backBtn");
+    const siteServerStateEl = document.getElementById("siteServerState");
+    const serverAndroidStateEl = document.getElementById("serverAndroidState");
+    const topologyHintEl = document.getElementById("topologyHint");
+    const commandStatusBody = document.getElementById("commandStatusBody");
 
-    // Removed hard-coded target service UUID. Use the Service UUID input or accept all devices/advertisements.
+    const commandStatusMap = new Map();
 
-    const isSecureContextOk = window.isSecureContext || location.hostname === "localhost";
-    secureBadge.textContent = isSecureContextOk ? "安全上下文已就绪" : "需要 HTTPS 或 localhost";
-    secureBadge.style.background = isSecureContextOk ? "#16a34a" : "#b91c1c";
-
-    // Disable LE scan button early if not supported
-    if (!navigator.bluetooth || !navigator.bluetooth.requestLEScan) {
-      startScanBtn.disabled = true;
-      startScanBtn.title = '浏览器不支持 requestLEScan。使用 "扫描并选择设备" 或 "添加到列表" 作为回退。';
-      log('当前浏览器不支持 requestLEScan，广告扫描按钮已禁用。');
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        sendCommand("disconnect", { deviceId: state.selectedDevice?.id || "" });
+      });
     }
 
     function log(message) {
@@ -235,273 +542,479 @@
     }
 
     function setConnectedState(connected) {
-      connectBtn.disabled = !state.device || connected;
-      disconnectBtn.disabled = !connected;
+      state.connected = connected;
       readBatteryBtn.disabled = !connected;
+
+      if (scannerPage && detailsPage) {
+        if (connected) {
+          scannerPage.style.display = "none";
+          detailsPage.style.display = "block";
+          document.body.classList.add("details-view");
+        } else {
+          scannerPage.style.display = "block";
+          detailsPage.style.display = "none";
+          document.body.classList.remove("details-view");
+        }
+      }
     }
 
-    // Map to hold discovered devices to ensure deduplication by id
-    const discovered = new Map();
+    function setStatePill(el, text, level) {
+      if (!el) return;
+      el.textContent = text;
+      el.className = "state-pill";
+      if (level) el.classList.add(level);
+    }
 
-    function formatDeviceItem(deviceInfo) {
-      const name = deviceInfo.name || '(未命名)';
-      const id = deviceInfo.id || '(无 ID)';
-      const rssiText = deviceInfo.rssi != null ? `RSSI: ${deviceInfo.rssi}` : '';
-      const services = deviceInfo.uuids && deviceInfo.uuids.length ? deviceInfo.uuids.join(', ') : '';
-      return `
-        <div class="row" style="justify-content:space-between;align-items:center;">
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:700">${name}</div>
-            <div class="hint" style="font-size:12px">${id} ${rssiText}</div>
-            <div class="hint" style="font-size:12px">${services}</div>
-          </div>
-          <div style="margin-left:12px">
-            <button data-id="${id}" class="connect-device">连接</button>
-          </div>
-        </div>
-      `;
+    function updateSiteServerState(connected) {
+      setStatePill(siteServerStateEl, connected ? "已连接" : "未连接", connected ? "ok" : "err");
+    }
+
+    function updateServerAndroidState(online, count = 0) {
+      if (online) {
+        setStatePill(serverAndroidStateEl, `在线(${count})`, "ok");
+      } else {
+        setStatePill(serverAndroidStateEl, "离线", "warn");
+      }
+    }
+
+    function upsertCommandStatus(requestId, patch) {
+      const prev = commandStatusMap.get(requestId) || { requestId, ts: Date.now() };
+      const next = Object.assign({}, prev, patch);
+      commandStatusMap.set(requestId, next);
+      renderCommandStatuses();
+    }
+
+    function renderCommandStatuses() {
+      const rows = Array.from(commandStatusMap.values())
+        .sort((a, b) => b.ts - a.ts)
+        .slice(0, 40);
+      commandStatusBody.innerHTML = rows.map(item => `
+        <tr>
+          <td>${new Date(item.ts).toLocaleTimeString()}</td>
+          <td>${item.command || "-"}</td>
+          <td>${item.requestId || "-"}</td>
+          <td>${item.status || "-"}</td>
+          <td>${item.message || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    function startPendingWatcher() {
+      setInterval(() => {
+        const now = Date.now();
+        for (const [requestId, pending] of state.pending.entries()) {
+          if (!pending.timedOut && now - pending.ts > pending.timeoutMs) {
+            upsertCommandStatus(requestId, {
+              status: "超时",
+              message: `${Math.floor(pending.timeoutMs / 1000)} 秒未收到结果，等待晚到结果`,
+              ts: now
+            });
+            log(`命令超时: ${pending.command} (${requestId})`);
+            pending.timedOut = true;
+          }
+
+          if (now - pending.ts > pending.timeoutMs + 30000) {
+            state.pending.delete(requestId);
+          }
+        }
+      }, 1000);
+    }
+
+    function getCommandTimeoutMs(command) {
+      if (command === "scan") return 120000;
+      return 15000;
+    }
+
+    function setupWs() {
+      const ws = new WebSocket(wsUrl);
+      state.ws = ws;
+      ws.addEventListener("open", () => {
+        ws.send(JSON.stringify({ type: "register", role: "site", clientId: `site-${Date.now()}` }));
+        log(`WebSocket 已连接: ${wsUrl}`);
+        updateSiteServerState(true);
+      });
+      ws.addEventListener("message", event => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.type === "registered") {
+            updateSiteServerState(true);
+            return;
+          }
+          if (msg.type === "topology") {
+            updateServerAndroidState(!!msg.androidOnline, msg.androidCount || 0);
+            topologyHintEl.textContent = `site=${msg.siteCount || 0}, android=${msg.androidCount || 0}, 时间=${new Date(msg.timestamp || Date.now()).toLocaleTimeString()}`;
+            return;
+          }
+          if (msg.type === "bt-command-ack") {
+            upsertCommandStatus(msg.requestId, {
+              command: msg.command,
+              status: msg.status === "forwarded" ? "已转发" : "未转发",
+              message: msg.status === "forwarded" ? `已转发到 Android(${msg.androidCount || 0})` : "当前无 Android 在线",
+              ts: Date.now()
+            });
+            return;
+          }
+          if (msg.type === "bt-log") {
+            log(`Android日志: ${msg.level || "I"} ${msg.message || ""}`);
+            return;
+          }
+          if (msg.type === "bt-result") {
+            handleBtResult(msg);
+          }
+        } catch (e) {
+          log(`收到无效消息: ${e.message || e}`);
+        }
+      });
+      ws.addEventListener("close", () => {
+        log("WebSocket 已断开，3 秒后重连...");
+        updateSiteServerState(false);
+        updateServerAndroidState(false, 0);
+        setTimeout(setupWs, 3000);
+      });
+      ws.addEventListener("error", () => {
+        log("WebSocket 出错。");
+        updateSiteServerState(false);
+      });
+    }
+
+    function buildPayload() {
+      const optionalServices = optionalServicesInput.value.trim()
+        ? optionalServicesInput.value.split(",").map(s => s.trim()).filter(Boolean)
+        : [];
+      return {
+        namePrefix: namePrefixInput.value.trim(),
+        serviceUuid: serviceUuidInput.value.trim(),
+        optionalServices,
+        autoConnect: autoConnectSelect.value === "yes"
+      };
+    }
+
+    function sendViaAndroidBridge(message) {
+      if (!window.AndroidBridge || typeof window.AndroidBridge.postMessage !== "function") {
+        return false;
+      }
+      window.AndroidBridge.postMessage(JSON.stringify(message));
+      return true;
+    }
+
+    function sendViaWs(message) {
+      if (!state.ws || state.ws.readyState !== WebSocket.OPEN) {
+        log("WebSocket 未连接，命令未发送。请稍后重试。");
+        return false;
+      }
+      state.ws.send(JSON.stringify(message));
+      return true;
+    }
+
+    function sendCommand(command, payload = {}) {
+      const requestId = `req-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const message = { type: "bt-command", requestId, command, payload };
+
+      const sentLocal = sendViaAndroidBridge(message);
+      let sentRemote = false;
+      if (!sentLocal) {
+        sentRemote = sendViaWs(message);
+      }
+
+      state.pending.set(requestId, {
+        command,
+        ts: Date.now(),
+        timeoutMs: getCommandTimeoutMs(command),
+        timedOut: false
+      });
+      upsertCommandStatus(requestId, {
+        command,
+        status: sentLocal ? "本地已发送" : (sentRemote ? "已发往服务端" : "发送失败"),
+        message: sentLocal ? "AndroidBridge" : (sentRemote ? "WebSocket" : "WebSocket未连接"),
+        ts: Date.now()
+      });
+      log(`发送命令: ${command} (${requestId})`);
+      return requestId;
+    }
+
+    function resolveDeviceId(device) {
+      if (!device) return "";
+      return device.id || device.address || device.deviceId || device.mac || device.tempId || "";
+    }
+
+    function normalizeDevice(item) {
+      const id = item?.id || item?.address || item?.deviceId || item?.mac || "";
+      return {
+        ...item,
+        id,
+        address: item?.address || id
+      };
+    }
+
+    function setDevice(device) {
+      const normalized = normalizeDevice(device || {});
+      state.selectedDevice = normalized;
+      deviceNameEl.textContent = normalized?.name || "(无)";
+      deviceIdEl.textContent = resolveDeviceId(normalized) || "(无)";
+      renderDevices();
     }
 
     function renderDevices() {
-      if (discovered.size === 0) {
+      if (state.discovered.size === 0) {
         devicesListEl.innerHTML = '<div class="hint">未找到设备。</div>';
         return;
       }
-      let html = '';
-      for (const deviceInfo of discovered.values()) {
-        html += `<div style="border-bottom:1px solid #1f2937;padding:10px 0">${formatDeviceItem(deviceInfo)}</div>`;
+      let html = "";
+      for (const raw of state.discovered.values()) {
+        const d = normalizeDevice(raw);
+        const selectedId = resolveDeviceId(state.selectedDevice);
+        const currentId = resolveDeviceId(d);
+        const isSelected = selectedId && currentId && selectedId === currentId;
+        const isConnectedTarget = !!state.connected && !!currentId && state.connectedDeviceId === currentId;
+        html += `
+          <div style="border-bottom:1px solid #1f2937;padding:10px 0">
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:700">${d.name || "(未命名)"}</div>
+                <div class="hint" style="font-size:12px">${resolveDeviceId(d) || "(无 ID)"}</div>
+                <div class="hint" style="font-size:12px">${isSelected ? "已选中" : "未选中"}</div>
+              </div>
+              <div style="margin-left:12px;display:flex;gap:8px;">
+                <button data-id="${resolveDeviceId(d)}" class="connect-device secondary" ${isConnectedTarget ? "disabled" : ""}>连接</button>
+                <button data-id="${resolveDeviceId(d)}" class="disconnect-device danger" ${!isConnectedTarget ? "disabled" : ""}>断开</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
       devicesListEl.innerHTML = html;
 
-      // attach connect handlers
-      devicesListEl.querySelectorAll('.connect-device').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          const id = btn.getAttribute('data-id');
-          const info = discovered.get(id);
-          if (!info) return;
-          // if we have the actual BluetoothDevice object, set as selected and connect
-          if (info.device) {
-            state.device = info.device;
-            deviceNameEl.textContent = info.device.name || '(未命名设备)';
-            deviceIdEl.textContent = info.device.id || '(无)';
-            await connectToDevice();
-          } else {
-            log('该项没有可直接连接的 device 对象，尝试通过 requestDevice 选择。');
-            await scanAndSelect();
-          }
+      devicesListEl.querySelectorAll(".connect-device").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const device = state.discovered.get(id);
+          if (!device) return;
+          setDevice(device);
+          setStatus("连接中...");
+          sendCommand("connect", { deviceId: id, address: device?.address || id, id });
+          log(`发起连接: ${device.name || id}`);
+        });
+      });
+
+      devicesListEl.querySelectorAll(".disconnect-device").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const device = state.discovered.get(id);
+          if (!id) return;
+          setDevice(device || { id, address: id });
+          sendCommand("disconnect", { deviceId: id, address: device?.address || id, id });
+          log(`发起断开: ${(device && device.name) || id}`);
         });
       });
     }
 
-    async function addOrUpdateDiscovered(deviceInfo) {
-      const key = deviceInfo.id || deviceInfo.device?.id || deviceInfo.address || Math.random().toString(36).slice(2);
-      const existing = discovered.get(key) || {};
-      discovered.set(key, Object.assign({}, existing, deviceInfo));
-      renderDevices();
-    }
-
-    function parseOptionalServices() {
-      const raw = optionalServicesInput.value.trim();
-      if (!raw) return [];
-      return raw.split(",").map(s => s.trim()).filter(Boolean);
-    }
-
-    function buildRequestOptions() {
-      const namePrefix = namePrefixInput.value.trim();
-      const serviceUuid = serviceUuidInput.value.trim();
-      const filters = [];
-
-      // If user provided a name prefix, include it in filters (optionally with services)
-      if (namePrefix) {
-        if (serviceUuid) {
-          filters.push({ namePrefix, services: [serviceUuid] });
-        } else {
-          filters.push({ namePrefix });
-        }
-      }
-
-      // If user provided a service UUID, add a service-only filter as well
-      if (serviceUuid) {
-        filters.push({ services: [serviceUuid] });
-      }
-
-      const optionalServices = parseOptionalServices();
-
-      // If no filters were created, fall back to accepting all devices
-      if (filters.length === 0) {
-        return { acceptAllDevices: true, optionalServices };
-      }
-
-      return { filters, optionalServices };
-    }
-
-    async function scanAndSelect() {
-      if (!navigator.bluetooth) {
-        log("当前浏览器不支持 Web Bluetooth API。");
+    function handleBtResult(msg) {
+      const { requestId, command, result } = msg;
+      const commandName = typeof command === "string"
+        ? command
+        : (command && typeof command === "object" ? command.command : "");
+      const isScanStream = commandName === "scan";
+      const isMine = requestId && state.pending.has(requestId);
+      if (!isScanStream && !isMine && !(requestId && state.completedRequests.has(requestId))) {
+        log(`忽略 bt-result: requestId=${requestId || "(空)"} command=${commandName || JSON.stringify(command || "")}, 原因=非当前页面请求`);
         return;
       }
-
-      try {
-        const options = buildRequestOptions();
-        log("打开设备选择器...");
-        const device = await navigator.bluetooth.requestDevice(options);
-
-        state.device = device;
-        deviceNameEl.textContent = device.name || "(未命名设备)";
-        deviceIdEl.textContent = device.id || "(无)";
-
-        device.addEventListener("gattserverdisconnected", onDisconnected);
-        log(`已选择设备: ${device.name || device.id}`);
-
-        connectBtn.disabled = false;
-
-        // add to discovered list (dedup)
-        await addOrUpdateDiscovered({ id: device.id, name: device.name, device });
-
-        if (autoConnectSelect.value === "yes") {
-          await connectToDevice();
-        }
-      } catch (error) {
-        log(`扫描/选择设备失败: ${error.message || error}`);
-      }
-    }
-
-    let leScan = null;
-
-    function normalizeUuid(uuid) {
-      return (uuid || "").toLowerCase();
-    }
-
-    async function startLEScan() {
-      if (!navigator.bluetooth || !navigator.bluetooth.requestLEScan) {
-        log('当前浏览器不支持 requestLEScan，无法进行广告扫描。');
+      if (!isScanStream && requestId && state.completedRequests.has(requestId)) {
+        log(`忽略 bt-result: requestId=${requestId}, 原因=重复结果`);
         return;
       }
-      try {
-        const optionalServices = parseOptionalServices();
-        const serviceUuid = serviceUuidInput.value.trim();
-
-        // If a service UUID is provided, use it as a filter; otherwise accept all advertisements
-        const options = serviceUuid
-          ? { filters: [{ services: [serviceUuid] }], keepRepeatedDevices: false, optionalServices }
-          : { acceptAllAdvertisements: true, keepRepeatedDevices: false, optionalServices };
-
-        leScan = await navigator.bluetooth.requestLEScan(options);
-        log('广告扫描已开始。');
-        startScanBtn.disabled = true;
-        stopScanBtn.disabled = false;
-
-        navigator.bluetooth.addEventListener('advertisementreceived', event => {
-          const uuids = event.uuids || [];
-
-          // If a service UUID was specified, only accept advertisements that include it
-          if (serviceUuid) {
-            const hasService = uuids.some(uuid => normalizeUuid(uuid) === serviceUuid.toLowerCase());
-            if (!hasService) return;
+      if (!isScanStream) {
+        state.pending.delete(requestId);
+        if (requestId) {
+          state.completedRequests.add(requestId);
+          if (state.completedRequests.size > 200) {
+            const first = state.completedRequests.values().next().value;
+            state.completedRequests.delete(first);
           }
+        }
+      } else if (isMine) {
+        const pending = state.pending.get(requestId);
+        if (pending) {
+          pending.ts = Date.now();
+          pending.timedOut = false;
+        }
+      }
+      upsertCommandStatus(requestId, {
+        command: commandName || command,
+        status: result?.ok === false ? "失败" : (isScanStream ? "流式更新" : "完成"),
+        message: result?.ok === false ? (result.error || "unknown") : (isScanStream ? "收到实时扫描结果" : "收到 bt-result"),
+        ts: Date.now()
+      });
 
-          const info = {
-            id: event.device?.id || event.device?.name || event.device?.uuids?.join(',') || `adv-${event.timestamp}`,
-            name: event.device?.name || event.name || '(未命名)',
-            rssi: event.rssi,
-            uuids,
-            device: event.device || null
-          };
-          addOrUpdateDiscovered(info);
-        });
-      } catch (error) {
-        log(`启动广告扫描失败: ${error.message || error}`);
+      if (result?.ok === false) {
+        log(`命令失败 ${commandName || command}: ${result.error || "unknown"}`);
+      } else {
+        log(`命令完成 ${commandName || command}`);
+      }
+
+      const data = result?.data;
+      const fallback = result?.fallback;
+      const resolvedData = typeof data === "string" ? tryParseJson(data) : data;
+      const source = resolvedData || fallback || {};
+
+      if (commandName === "scan") {
+        log(`[scan raw result] ${JSON.stringify(result)}`);
+        log(`[scan raw source] ${JSON.stringify(source)}`);
+
+        const devices = extractDevices(source);
+        let addedCount = 0;
+        let duplicateCount = 0;
+        for (let index = 0; index < devices.length; index += 1) {
+          const item = devices[index];
+          const normalized = normalizeDevice(item);
+          const fallbackTempId = normalized.tempId || `tmp-${Date.now()}-${index}`;
+          const key = resolveDeviceId(normalized) || fallbackTempId;
+          normalized.tempId = fallbackTempId;
+          if (!key) continue;
+          if (state.discovered.has(key)) {
+            duplicateCount += 1;
+          } else {
+            addedCount += 1;
+          }
+          state.discovered.set(key, normalized);
+        }
+        renderDevices();
+        log(`扫描实时更新: 收到${devices.length}条, 新增${addedCount}条, 重复${duplicateCount}条`);
+        log(`发现列表可展示设备数: ${state.discovered.size}`);
+        setStatus(state.scanRunning ? "扫描进行中，点击停止扫描结束" : "扫描结果已更新");
+      }
+
+      if (commandName === "stopScan") {
+        state.scanRunning = false;
+        if (requestId) {
+          state.pending.delete(requestId);
+        }
+        stopScanBtn.disabled = true;
+        setStatus("扫描已停止");
+      }
+
+      if (commandName === "connect") {
+        const connected = !!source.connected || result?.ok === true;
+        if (connected) {
+          const connectedId = source.deviceId || resolveDeviceId(state.selectedDevice);
+          state.connectedDeviceId = connectedId || "";
+        }
+        setStatus(connected ? "已连接" : "连接失败");
+        setConnectedState(connected);
+        renderDevices();
+      }
+
+      if (commandName === "disconnect") {
+        state.connectedDeviceId = "";
+        setStatus("未连接");
+        setConnectedState(false);
+        renderDevices();
+      }
+
+      if (commandName === "readBattery") {
+        if (source.battery != null) {
+          batteryValueEl.textContent = `${source.battery}%`;
+        }
       }
     }
 
-    function stopLEScan() {
-      if (leScan && leScan.active) {
-        leScan.stop();
-        leScan = null;
-        log('广告扫描已停止。');
-      }
-      startScanBtn.disabled = false;
-      stopScanBtn.disabled = true;
-    }
-
-    startScanBtn.addEventListener('click', startLEScan);
-    stopScanBtn.addEventListener('click', stopLEScan);
-    clearListBtn.addEventListener('click', () => { discovered.clear(); renderDevices(); });
-    addToListBtn.addEventListener('click', async () => {
-      // fallback: open device chooser and add selection to list without connecting
-      if (!navigator.bluetooth) {
-        log('当前浏览器不支持 Web Bluetooth API。');
-        return;
-      }
+    function tryParseJson(raw) {
+      if (typeof raw !== "string") return raw;
       try {
-        const options = buildRequestOptions();
-        log('打开设备选择器（添加到列表）...');
-        const device = await navigator.bluetooth.requestDevice(options);
-        await addOrUpdateDiscovered({ id: device.id, name: device.name, device });
-        log(`已将设备添加到列表: ${device.name || device.id}`);
-      } catch (err) {
-        log(`添加到列表失败: ${err.message || err}`);
+        return JSON.parse(raw);
+      } catch {
+        return null;
       }
+    }
+
+    function extractDevices(source) {
+      if (Array.isArray(source)) return source;
+
+      const candidates = [
+        source?.devices,
+        source?.data?.devices,
+        source?.items,
+        source?.data,
+        source
+      ];
+
+      for (const candidate of candidates) {
+        if (Array.isArray(candidate)) return candidate;
+        if (typeof candidate === "string") {
+          const parsed = tryParseJson(candidate);
+          if (Array.isArray(parsed)) return parsed;
+          if (parsed && Array.isArray(parsed.devices)) return parsed.devices;
+        }
+        if (candidate && typeof candidate === "object") {
+          if (Array.isArray(candidate.devices)) return candidate.devices;
+          const values = Object.values(candidate);
+          if (values.length > 0 && values.every(v => typeof v === "object")) {
+            return values;
+          }
+        }
+      }
+
+      return [];
+    }
+
+    window.addEventListener("android-bt-result", event => {
+      if (event?.detail) handleBtResult(event.detail);
     });
 
-    async function connectToDevice() {
-      if (!state.device) {
-        log("未选择设备。");
+    scanBtn.addEventListener("click", () => {
+      setDevice(null);
+      setStatus("扫描中...");
+      state.scanRunning = true;
+      stopScanBtn.disabled = false;
+      sendCommand("scan", buildPayload());
+    });
+    startScanBtn.addEventListener("click", () => {
+      setDevice(null);
+      setStatus("扫描中...");
+      state.scanRunning = true;
+      stopScanBtn.disabled = false;
+      sendCommand("scan", buildPayload());
+    });
+    addToListBtn.addEventListener("click", () => {
+      setDevice(null);
+      setStatus("扫描中...");
+      state.scanRunning = true;
+      stopScanBtn.disabled = false;
+      sendCommand("scan", buildPayload());
+    });
+    stopScanBtn.addEventListener("click", () => {
+      if (!state.scanRunning) {
+        log("当前没有进行中的扫描");
         return;
       }
+      setStatus("停止扫描中...");
+      sendCommand("stopScan", {});
+    });
 
-      try {
-        setStatus("连接中...");
-        const server = await state.device.gatt.connect();
-        state.server = server;
-        setStatus("已连接");
-        log("GATT 连接成功。");
-        setConnectedState(true);
-      } catch (error) {
-        setStatus("连接失败");
-        log(`连接失败: ${error.message || error}`);
-      }
-    }
+    readBatteryBtn.addEventListener("click", () => {
+      const selectedId = resolveDeviceId(state.selectedDevice);
+      sendCommand("readBattery", { deviceId: selectedId, address: state.selectedDevice?.address || selectedId, id: selectedId });
+    });
 
-    async function disconnectFromDevice() {
-      if (state.device?.gatt?.connected) {
-        state.device.gatt.disconnect();
-        log("已主动断开。");
-      }
-    }
+    clearListBtn.addEventListener("click", () => {
+      state.discovered.clear();
+      setDevice(null);
+      renderDevices();
+    });
 
-    function onDisconnected() {
-      setStatus("未连接");
-      setConnectedState(false);
-      log("设备已断开连接。");
-    }
-
-    async function readBattery() {
-      if (!state.server) {
-        log("未建立连接。");
-        return;
-      }
-
-      try {
-        const service = await state.server.getPrimaryService("battery_service");
-        const characteristic = await service.getCharacteristic("battery_level");
-        const value = await characteristic.readValue();
-        const battery = value.getUint8(0);
-        batteryValueEl.textContent = `${battery}%`;
-        log(`读取电量: ${battery}%`);
-      } catch (error) {
-        log(`读取电量失败: ${error.message || error}`);
-      }
-    }
-
-    scanBtn.addEventListener("click", scanAndSelect);
-    connectBtn.addEventListener("click", connectToDevice);
-    disconnectBtn.addEventListener("click", disconnectFromDevice);
-    readBatteryBtn.addEventListener("click", readBattery);
     clearLogBtn.addEventListener("click", () => {
       logEl.textContent = "";
     });
 
+    secureBadge.textContent = "蓝牙由 Android 本地能力执行";
+    secureBadge.style.background = "#16a34a";
+
+    updateSiteServerState(false);
+    updateServerAndroidState(false, 0);
+    startPendingWatcher();
+    setupWs();
+    renderDevices();
+    renderCommandStatuses();
     setConnectedState(false);
   </script>
 </body>
